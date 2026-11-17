@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar Tidur & Stres (Dempster-Shafer)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+        .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 20px; background: #fff; }
+        .symptom-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+        input[type="text"] { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; }
+        button { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background: #1d4ed8; }
+        .result-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 20px; display: none; margin-top: 20px; }
+        .badge { display: inline-block; background: #1e40af; color: white; padding: 4px 10px; border-radius: 6px; font-size: 14px; font-weight: bold; }
+        .meta { font-size: 13px; color: #6b7280; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <h2>Skrining Kualitas Tidur (PSQI) & Stres Akademik</h2>
+    <p>Silakan isi identitas dan centang gejala yang dialami dalam 1 bulan terakhir:</p>
+
+    <div class="card">
+        <form id="screeningForm">
+            <label><strong>Nama / Inisial Mahasiswa:</strong>
+                <input type="text" id="namaResponden" placeholder="Contoh: Budi Santoso" required>
+            </label>
+
+            <p><strong>Daftar Gejala:</strong></p>
+            {% for code, info in symptoms.items() %}
+            <label class="symptom-item">
+                <input type="checkbox" name="symptoms" value="{{ code }}">
+                <span><strong>[{{ code }}]</strong> {{ info.name }}</span>
+            </label>
+            {% endfor %}
+            <br>
+            <button type="submit">Analisis Diagnosa & Simpan</button>
+        </form>
+    </div>
+
+    <div id="resultBox" class="result-box">
+        <span class="badge" id="confidenceBadge"></span>
+        <h3 id="topDiagnosis" style="margin-top: 10px;"></h3>
+        <div id="distributionList"></div>
+        <div class="meta" id="latencyInfo"></div>
+    </div>
+
+    <script>
+        document.getElementById("screeningForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nama = document.getElementById("namaResponden").value;
+            const checked = Array.from(document.querySelectorAll('input[name="symptoms"]:checked')).map(el => el.value);
+            
+            const res = await fetch("/api/diagnose", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nama: nama, symptoms: checked })
+            });
+            
+            const data = await res.json();
+            if (!res.ok) {
+                alert(data.error);
+                return;
+            }
+
+            const resultBox = document.getElementById("resultBox");
+            document.getElementById("confidenceBadge").innerText = `Tingkat Keyakinan: ${data.result.confidence_percent}%`;
+            document.getElementById("topDiagnosis").innerText = data.result.top_diagnosis_label;
+            
+            let listHtml = "<strong>Rincian Distribusi Probabilitas:</strong><ul>";
+            data.result.all_distributions.forEach(item => {
+                listHtml += `<li>${item.label} (${item.hypotheses.join(", ")}): <strong>${item.probability}%</strong></li>`;
+            });
+            listHtml += "</ul>";
+            
+            document.getElementById("distributionList").innerHTML = listHtml;
+            document.getElementById("latencyInfo").innerText = `Data berhasil disimpan ke database | Waktu komputasi: ${data.latency_ms} ms`;
+            resultBox.style.display = "block";
+        });
+    </script>
+</body>
+</html>
