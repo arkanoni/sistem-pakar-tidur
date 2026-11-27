@@ -1,6 +1,5 @@
-# Evaluasi Model Dempster-Shafer menggunakan Confusion Matrix Sederhana
+import pandas as pd
 
-# 1. Basis Pengetahuan Gejala (Sama seperti di app.py)
 SYMPTOMS_DB = {
     "G01": {"hypotheses": ["H2", "H3"], "belief": 0.65},
     "G02": {"hypotheses": ["H3"], "belief": 0.80},
@@ -11,6 +10,12 @@ SYMPTOMS_DB = {
     "G07": {"hypotheses": ["H1"], "belief": 0.85}
 }
 ALL_SET = frozenset(["H1", "H2", "H3"])
+
+LABEL_MAP = {
+    "H1": "Kualitas Tidur Baik & Stres Akademik Ringan (Normal)",
+    "H2": "Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang",
+    "H3": "Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat",
+}
 
 def combine_two_masses(m1, m2):
     combined = {}
@@ -32,49 +37,39 @@ def combine_two_masses(m1, m2):
 
 def predict_diagnosis(selected_codes):
     if not selected_codes:
-        return "H1"
+        return LABEL_MAP["H1"]
     first = SYMPTOMS_DB[selected_codes[0]]
     current = {frozenset(first["hypotheses"]): first["belief"], ALL_SET: round(1.0 - first["belief"], 4)}
-    
+
     for code in selected_codes[1:]:
         nxt = SYMPTOMS_DB[code]
         next_mass = {frozenset(nxt["hypotheses"]): nxt["belief"], ALL_SET: round(1.0 - nxt["belief"], 4)}
         current = combine_two_masses(current, next_mass)
-        
+
     specific = {k: v for k, v in current.items() if k != ALL_SET}
     if not specific:
         specific = current
     best_set = max(specific, key=specific.get)
-    # Kembalikan hipotesis prioritas pertama dari set terbaik
-    return sorted(list(best_set))[0]
+    return " / ".join(LABEL_MAP[h] for h in sorted(list(best_set)))
 
-# 2. Simulasi Dataset Uji (Test Set: Kombinasi Gejala -> Label Asli Pakar)
-test_dataset = [
-    {"symptoms": ["G07"], "actual": "H1"},
-    {"symptoms": ["G01", "G03"], "actual": "H2"},
-    {"symptoms": ["G02", "G05"], "actual": "H3"},
-    {"symptoms": ["G01", "G04", "G06"], "actual": "H3"},
-    {"symptoms": ["G03"], "actual": "H2"},
-    {"symptoms": ["G07"], "actual": "H1"},
-    {"symptoms": ["G02", "G06"], "actual": "H3"},
-    {"symptoms": ["G01", "G03", "G04"], "actual": "H2"},
-    {"symptoms": ["G05", "G06"], "actual": "H3"},
-    {"symptoms": ["G07"], "actual": "H1"},
-]
+df_uji = pd.read_csv("data_clean.csv")
 
-# 3. Proses Pengujian & Hitung Confusion Matrix Sederhana
 tp = 0
-total_data = len(test_dataset)
+total_data = len(df_uji)
+
 print("--- HASIL PENGUJIAN DATA UJI SISTEM PAKAR ---")
-for i, data in enumerate(test_dataset, 1):
-    predicted = predict_diagnosis(data["symptoms"])
-    actual = data["actual"]
-    is_match = predicted == actual
+for i, row in enumerate(df_uji.itertuples(index=False), 1):
+    symptoms = [g.strip() for g in str(row.gejala_terpilih).split(",") if g.strip()]
+    actual = str(row.hasil_diagnosis).strip()
+
+    predicted = predict_diagnosis(symptoms)
+    is_match = (predicted == actual)
     if is_match:
         tp += 1
-    print(f"Data ke-{i}: Gejala {data['symptoms']} | Aktual: {actual} | Prediksi Sistem: {predicted} | Status: {'BENAR' if is_match else 'SALAH'}")
 
-accuracy = (tp / total_data) * 100
+    print(f"Data ke-{i}: Gejala {symptoms} | Aktual: {actual} | Prediksi Sistem: {predicted} | Status: {'BENAR' if is_match else 'SALAH'}")
+
+accuracy = (tp / total_data) * 100 if total_data > 0 else 0
 
 print("\n--- RINGKASAN METRIK EVALUASI ---")
 print(f"Total Data Uji  : {total_data}")
