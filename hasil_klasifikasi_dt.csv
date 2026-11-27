@@ -1,0 +1,69 @@
+nama_responden,gejala_terpilih,hasil_diagnosis,persentase_keyakinan,kelas_aktual,prediksi_dt,probabilitas_dt
+Cumaa,"G01, G04, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,56.11,H2_H3,H2_H3,0.6667
+Cumaa,"G01, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),66.48,H1,H2_H3,0.6667
+Cumaa,"G01, G06, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,57.99,H2_H3,H2_H3,0.6667
+Cumaa,"G01, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,90.2,H2_H3,H2_H3,1.0
+Cumaa,"G01, G05, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,75.0,H3,H3,1.0
+Cumaa,"G01, G04, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,97.06,H2_H3,H2_H3,1.0
+Cumaa,"G01, G03, G04, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Cumaa,"G01, G03, G04",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Cumaa,"G01, G03, G04, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,48.47,H2,H1,0.5
+Cumaa,"G01, G02, G03, G04, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,56.39,H3,H3,1.0
+Cumaa,"G01, G02, G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,87.67,H3,H3,1.0
+Cumaa,"G01, G02, G03, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,86.13,H3,H3,1.0
+Cumaa,"G01, G02, G03, G05, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,88.37,H3,H3,1.0
+Cumaa,"G01, G02, G03, G04, G05, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,88.37,H3,H3,1.0
+bagus,G07,Kualitas Tidur Baik & Stres Akademik Ringan (Normal),85.0,H1,H1,1.0
+asda,"G01, G03, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),44.24,H1,H1,0.5
+arya jatim 007,G07,Kualitas Tidur Baik & Stres Akademik Ringan (Normal),85.0,H1,H1,1.0
+arya jatim 007,"G06, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),61.34,H1,H1,1.0
+arya jatim 007,"G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,53.7,H3,H3,1.0
+arya jatim 007,"G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,50.2,H3,H3,1.0
+arya jatim 007,"G02, G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,86.46,H3,H3,1.0
+arya jatim 007,"G01, G02, G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,87.67,H3,H3,1.0
+arya jatim 007,"G01, G02, G03, G04, G05, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,85.98,H3,H3,1.0
+arya jatim 007,"G01, G02, G03, G04, G05",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,88.37,H3,H3,1.0
+arya jatim 007,"G01, G02, G03, G04",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,61.54,H3,H3,1.0
+arya jatim 007,"G01, G02, G03",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,61.54,H3,H3,1.0
+arya jatim 007,"G01, G02",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,80.0,H3,H3,1.0
+arya jatim 007,G01,Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,65.0,H2_H3,H2_H3,1.0
+Alexis Marc Allister,"G02, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,80.0,H3,H3,1.0
+nama,"G02, G04, G05",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,95.0,H3,H3,1.0
+rabvinna,"G03, G04",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+asda,"G01, G03, G06, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,49.09,H2,H2,1.0
+nama,"G01, G03, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+nama,"G01, G02, G03",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,61.54,H3,H3,1.0
+N,"G01, G03, G04",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Mahdirakha Rabbani Menaracita,"G01, G03, G04",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Rachel,"G04, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),62.96,H1,H1,1.0
+Nadia Putri,"G06, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),61.34,H1,H1,1.0
+Dimas Saputra,"G04, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),62.96,H1,H1,1.0
+Salsa Kirana,"G01, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),66.48,H1,H2_H3,0.6667
+Bagas Wijaya,"G01, G03, G07",Kualitas Tidur Baik & Stres Akademik Ringan (Normal),44.24,H1,H1,0.5
+Aulia Zahra,"G03, G04",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Fajar Nugroho,"G01, G03, G04",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Intan Permata,"G01, G03, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Rizky Ramadhan,"G01, G03, G04, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,60.0,H2,H2,1.0
+Tasya Anggraini,"G01, G03, G04, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,48.47,H2,H1,0.5
+Kevin Maulana,"G01, G03, G06, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang,49.09,H2,H2,1.0
+Dhea Safitri,"G02, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,80.0,H3,H3,1.0
+Yusuf Hakim,"G01, G02",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,80.0,H3,H3,1.0
+Maya Lestari,"G01, G02, G03",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,61.54,H3,H3,1.0
+Hendra Gunawan,"G02, G04, G05",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,95.0,H3,H3,1.0
+Citra Amelia,"G01, G05, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,75.0,H3,H3,1.0
+Arif Setiawan,"G01, G02, G03, G04",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,61.54,H3,H3,1.0
+Putri Maharani,"G01, G02, G03, G04, G05",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,88.37,H3,H3,1.0
+Bima Sakti,"G01, G02, G03, G05, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,88.37,H3,H3,1.0
+Larasati Dewi,"G01, G02, G03, G04, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,56.39,H3,H3,1.0
+Gilang Ramadan,"G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,53.7,H3,H3,1.0
+Nisa Kamila,"G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,50.2,H3,H3,1.0
+Eko Prasetyo,"G01, G02, G03, G04, G05, G06",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,88.37,H3,H3,1.0
+Tari Wulandari,"G02, G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,86.46,H3,H3,1.0
+Andre Firmansyah,"G01, G02, G03, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,86.13,H3,H3,1.0
+Vina Oktaviani,"G01, G02, G03, G04, G05, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,85.98,H3,H3,1.0
+Zaki Mubarak,"G01, G02, G03, G04, G05, G06, G07",Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,87.67,H3,H3,1.0
+Siti Rohmah,G01,Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,65.0,H2_H3,H2_H3,1.0
+Rendra Kusuma,"G01, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,90.2,H2_H3,H2_H3,1.0
+Bella Natasha,"G01, G04, G06",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,97.06,H2_H3,H2_H3,1.0
+Tegar Prakoso,"G01, G04, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,56.11,H2_H3,H2_H3,0.6667
+Kiki Amanda,"G01, G06, G07",Insomnia Akut / Gangguan Tidur Ringan & Stres Sedang / Gangguan Tidur Kronis (Sleep Deprivation) & Stres Berat,57.99,H2_H3,H2_H3,0.6667
